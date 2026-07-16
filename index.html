@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Davids delivery</title>
+    </head>
+    <body>
+        <h1>Davids delivery</h1>
+        <button onclick="sendorder()">order now</button><br>
+        <button onclick="sync()">save order</button>
+        <p><b>Json:</b><span id="A"></span></p>
+        <p><b>item:</b><span id="B"></span></p>
+        <p><b>price:</b><span id="C"></span></p>
+        <p><b>status:</b><span id="D"></span></p>
+        <style>
+            body{
+                background-color: cadetblue;
+                font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+                text-align: center;
+                justify-content: center;
+            }
+            button{
+                background-color: cornflowerblue;
+                padding: 10px 20px;
+                margin: 10px;
+                border-radius: 7px;
+            }
+        </style>
+        <script>
+            var order ={
+                item:"",
+                price:0,
+            }; 
+            function sendorder() {
+                order.item=prompt("enter item/items");
+                order.price=prompt("enter the price of items");
+                var json=JSON.stringify(order);
+                var newoder=JSON.parse(json);
+                document.getElementById("A").innerHTML=json;
+                document.getElementById("B").innerHTML=newoder.item;
+                 document.getElementById("C").innerHTML = newoder.price;
+            }
+            function delay(){
+                return new Promise(function(resolve){
+                    setTimeout(resolve,time)
+                });
+            }
+            async function sync (){
+                document.getElementById("D").innerHTML="oder recieved";
+                await(10000);
+                document.getElementById("D").innerHTML = "we are preparing your oder";
+                await(20000);
+                document.getElementById("D").innerHTML = "we have found a driver for delivery";
+                await(5000)
+                document.getElementById("D").innerHTML = "out for delivery";
+            }
+        </script>
+    </body>
+</html>
